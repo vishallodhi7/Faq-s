@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YoursCARR FAQ Management System</title>
+
+<link rel="stylesheet" href="admin.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+<body>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+<div class="logo-section">
+    <div class="logo-icon">
+        <i class="fa-solid fa-circle-question"></i>
+    </div>
+    <div>
+        <h2>YoursCARR</h2>
+        <span>FAQ CMS</span>
+    </div>
+</div>
+
+<nav>
+
+<ul>
+
+<li class="active">
+    <a href="#">
+        <i class="fa-solid fa-chart-line"></i>
+        Dashboard
+    </a>
+</li>
+
+<li>
+    <a href="#faqSection">
+        <i class="fa-solid fa-circle-question"></i>
+        FAQ Management
+    </a>
+</li>
+
+<li>
+    <a href="#categorySection">
+        <i class="fa-solid fa-layer-group"></i>
+        Categories
+    </a>
+</li>
+
+<li>
+    <a href="#analyticsSection">
+        <i class="fa-solid fa-chart-pie"></i>
+        Analytics
+    </a>
+</li>
+
+<li>
+    <a href="#historySection">
+        <i class="fa-solid fa-clock-rotate-left"></i>
+        Version History
+    </a>
+</li>
+
+<li>
+    <a href="#">
+        <i class="fa-solid fa-gear"></i>
+        Settings
+    </a>
+</li>
+
+</ul>
+
+</nav>
+
+</aside>
+
+<!-- MAIN -->
+
+<div class="main">
+
+<!-- HEADER -->
+
+<header class="topbar">
+
+<div class="search-box">
+
+<i class="fa-solid fa-magnifying-glass"></i>
+
+<input
+type="text"
+id="globalSearch"
+placeholder="Search FAQs..."
+>
+
+</div>
+
+<div class="topbar-right">
+
+<button class="icon-btn">
+    <i class="fa-regular fa-bell"></i>
+</button>
+
+<button class="icon-btn">
+    <i class="fa-regular fa-moon"></i>
+</button>
+
+<div class="profile">
+
+<div class="profile-avatar">
+V
+</div>
+
+<div>
+<h4>Vishal</h4>
+<span>Admin</span>
+</div>
+
+</div>
+
+</div>
+
+</header>
+
+<!-- DASHBOARD -->
+
+<section class="dashboard">
+
+<div class="page-title">
+    <h1>FAQ Dashboard</h1>
+    <p>Manage all FAQs from one central location.</p>
+</div>
+
+<div class="stats-grid">
+
+<div class="stat-card">
+    <div class="stat-icon blue">
+        <i class="fa-solid fa-circle-question"></i>
+    </div>
+    <div>
+        <h2 id="totalFaqs">0</h2>
+        <p>Total FAQs</p>
+    </div>
+</div>
+
+<div class="stat-card">
+    <div class="stat-icon green">
+        <i class="fa-solid fa-check"></i>
+    </div>
+    <div>
+        <h2 id="activeFaqs">0</h2>
+        <p>Published FAQs</p>
+    </div>
+</div>
+
+<div class="stat-card">
+    <div class="stat-icon orange">
+        <i class="fa-solid fa-file"></i>
+    </div>
+    <div>
+        <h2 id="draftFaqs">0</h2>
+        <p>Draft FAQs</p>
+    </div>
+</div>
+
+<div class="stat-card">
+    <div class="stat-icon purple">
+        <i class="fa-solid fa-layer-group"></i>
+    </div>
+    <div>
+        <h2 id="totalCategories">0</h2>
+        <p>Categories</p>
+    </div>
+</div>
+
+</div>
+
+</section>
+
+<!-- FAQ MANAGEMENT -->
+
+<section id="faqSection" class="card">
+
+<div class="section-header">
+
+<div>
+    <h2>FAQ Management</h2>
+    <p>Create, update and publish FAQs</p>
+</div>
+
+<button id="addFaqBtn" class="primary-btn">
+    <i class="fa-solid fa-plus"></i>
+    Add FAQ
+</button>
+
+</div>
+
+<div class="filters">
+
+<select id="categoryFilter">
+    <option value="">All Categories</option>
+</select>
+
+<select id="statusFilter">
+    <option value="">All Status</option>
+    <option value="Published">Published</option>
+    <option value="Draft">Draft</option>
+</select>
+
+<input
+type="text"
+id="faqSearch"
+placeholder="Search FAQs..."
+>
+
+</div>
+
+<div class="table-container">
+
+<table>
+
+<thead>
+
+<tr>
+<th>ID</th>
+<th>Question</th>
+<th>Category</th>
+<th>Status</th>
+<th>Updated</th>
+<th>Actions</th>
+</tr>
+
+</thead>
+
+<tbody id="faqTableBody">
+
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+<!-- CATEGORY MANAGEMENT -->
+
+<section id="categorySection" class="card">
+
+<div class="section-header">
+
+<div>
+    <h2>Category Management</h2>
+    <p>Manage FAQ categories</p>
+</div>
+
+<button id="addCategoryBtn" class="primary-btn">
+    <i class="fa-solid fa-plus"></i>
+    Add Category
+</button>
+
+</div>
+
+<div class="category-grid" id="categoryGrid">
+
+</div>
+
+</section>
+
+<!-- ANALYTICS -->
+
+<!-- <section id="analyticsSection" class="card">
+
+<div class="section-header">
+
+<div>
+<h2>Analytics</h2>
+<p>FAQ performance overview</p>
+</div>
+
+</div>
+
+<div class="analytics-grid">
+
+<div class="analytics-card">
+<h3>Most Viewed FAQ</h3>
+<h2 id="mostViewedFaq">-</h2>
+</div>
+
+<div class="analytics-card">
+<h3>Least Viewed FAQ</h3>
+<h2 id="leastViewedFaq">-</h2>
+</div> 
+
+<div class="analytics-card">
+<h3>Total Views</h3>
+<h2 id="totalViews">0</h2>
+</div> 
+
+ <div class="analytics-card">
+<h3>Searches</h3>
+<h2 id="searchCount">0</h2>
+</div> 
+
+</div>
+
+ <div class="chart-box">
+
+<h3>FAQ Category Distribution</h3>
+
+<canvas id="faqChart" style="width: 100px; height: 10px;"></canvas>
+
+</div> 
+
+</section> -->
+
+<!-- VERSION HISTORY -->
+
+<section id="historySection" class="card">
+
+<div class="section-header">
+
+<div>
+<h2>Version History</h2>
+<p>Recent FAQ activities</p>
+</div>
+
+</div>
+
+<div class="history-list" id="historyList">
+
+</div>
+
+</section>
+
+</div>
+
+<!-- FAQ MODAL -->
+
+<div class="modal" id="faqModal">
+
+<div class="modal-content">
+
+<div class="modal-header">
+
+<h2>Add FAQ</h2>
+
+<button class="closeModal">
+<i class="fa-solid fa-xmark"></i>
+</button>
+
+</div>
+
+<form id="faqForm">
+
+<input type="hidden" id="faqId">
+
+<div class="form-group">
+
+<label>Question</label>
+
+<input
+type="text"
+id="question"
+required
+>
+
+</div>
+
+<div class="form-group">
+
+<label>Answer</label>
+
+<textarea
+id="answer"
+rows="6"
+required
+></textarea>
+
+</div>
+
+<div class="form-row">
+
+<div class="form-group">
+
+<label>Category</label>
+
+<select id="faqCategory">
+
+</select>
+
+</div>
+
+<div class="form-group">
+
+<label>Status</label>
+
+<select id="faqStatus">
+
+<option value="Published">Published</option>
+<option value="Draft">Draft</option>
+
+</select>
+
+</div>
+
+</div>
+
+<div class="form-group">
+
+<label>Display Order</label>
+
+<input
+type="number"
+id="displayOrder"
+value="1"
+>
+
+</div>
+
+<div class="modal-footer">
+
+<button
+type="button"
+class="secondary-btn closeModal"
+>
+Cancel
+</button>
+
+<button
+type="submit"
+class="primary-btn"
+>
+Save FAQ
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+<!-- CATEGORY MODAL -->
+
+<div class="modal" id="categoryModal">
+
+<div class="modal-content small-modal">
+
+<div class="modal-header">
+
+<h2>Add Category</h2>
+
+<button class="closeCategoryModal">
+<i class="fa-solid fa-xmark"></i>
+</button>
+
+</div>
+
+<form id="categoryForm">
+
+<input type="hidden" id="categoryId">
+
+<div class="form-group">
+
+<label>Category Name</label>
+
+<input
+type="text"
+id="categoryName"
+required
+>
+
+</div>
+
+<div class="modal-footer">
+
+<button
+type="button"
+class="secondary-btn closeCategoryModal"
+>
+Cancel
+</button>
+
+<button
+type="submit"
+class="primary-btn"
+>
+Save Category
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="admin.js"></script>
+
+</body>
+</html>
